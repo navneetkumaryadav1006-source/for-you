@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background: linear-gradient(160deg, #f6efe9, #e6cfc2, #2b1b14);
+  color:#2b1b14;
+  font-family:'Inter', sans-serif;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:fixed;
+  color:rgba(120,70,55,0.25);
+  font-size:18px;
+  animation:float 12s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(110vh) scale(1);}
+  to{transform:translateY(-10vh) scale(1.4);}
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:40px 20px;
+}
+
+.hero-photo{
+  width:280px;
+  height:360px;
+  border-radius:26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:30px;
+  background:rgba(255,255,255,0.6);
+  position:relative;
+  animation: glowPulse 3.5s ease-in-out infinite;
+}
+
+
+@keyframes glowPulse{
+  0%{
+    box-shadow:
+      0 0 0 3px rgba(184,138,106,0.7),
+      0 0 35px rgba(184,138,106,0.7),
+      0 0 70px rgba(184,138,106,0.55),
+      0 0 120px rgba(184,138,106,0.35);
+  }
+  50%{
+    box-shadow:
+      0 0 0 3px rgba(184,138,106,0.95),
+      0 0 55px rgba(184,138,106,0.9),
+      0 0 110px rgba(184,138,106,0.75),
+      0 0 180px rgba(184,138,106,0.55);
+  }
+  100%{
+    box-shadow:
+      0 0 0 3px rgba(184,138,106,0.7),
+      0 0 35px rgba(184,138,106,0.7),
+      0 0 70px rgba(184,138,106,0.55),
+      0 0 120px rgba(184,138,106,0.35);
+  }
+}
+
+.hero h1{
+  font-family:'Playfair Display', serif;
+  font-size:2.8rem;
+  margin-bottom:12px;
+}
+
+.hero p{
+  max-width:520px;
+  line-height:1.7;
+  opacity:0.85;
+}
+
+/* COUNTDOWN */
+.countdown{
+  margin-top:40px;
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.time-box{
+  background:rgba(255,255,255,0.6);
+  padding:22px 26px;
+  border-radius:20px;
+  min-width:95px;
+}
+
+.time-box h2{
+  font-family:'Playfair Display', serif;
+  font-size:2.4rem;
+}
+
+/* STORY */
+.section{padding:80px 20px;}
+
+.story{
+  max-width:900px;
+  margin:0 auto 60px;
+  display:flex;
+  gap:30px;
+  align-items:center;
+}
+
+.story:nth-child(even){flex-direction:row-reverse;}
+
+.story-photo{
+  width:220px;
+  height:360px;
+  border-radius:30px;
+  border:2px dashed rgba(0,0,0,0.3);
+  background:rgba(255,255,255,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+
+}
+.story-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  border-radius:30px;
+
+}
+
+.story-text{
+  max-width:650px;
+  line-height:1.9;
+  font-size:1rem;
+
+}
+
+/* TYPEWRITER CURSOR */
+.cursor{
+  display:inline-block;
+  width:2px;
+  background:#2b1b14;
+  margin-left:4px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%,50%{opacity:1;}
+  50%,100%{opacity:0;}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .story{flex-direction:column !important;text-align:center;}
+}
+.final-love{
+  text-align:center;
+  padding:50px 20px 40px;
+  font-family:'Playfair Display', serif;
+  font-size:1.1rem;
+  letter-spacing:1px;
+  color:#2b1b14;
+}
+/* LOVE LETTER CARD */
+.love-card{
+  max-width:750px;
+  margin:0 auto;
+  background:rgba(255,255,255,0.7);
+  padding:60px 35px 45px;
+  border-radius:28px;
+  position:relative;
+  box-shadow:0 30px 60px rgba(0,0,0,0.15);
+  transform:translateY(0);
+  animation:popUp 1s ease forwards;
+}
+
+@keyframes popUp{
+  from{
+    opacity:0;
+    transform:translateY(40px) scale(0.97);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* RIBBON */
+
+/* TEXT */
+.love-text{
+  font-size:1.05rem;
+  line-height:1.9;
+  color:#2b1b14;
+}
+
+/* SIGNATURE */
+.signature{
+  margin-top:35px;
+  text-align:right;
+  font-family:'Playfair Display', serif;
+  font-size:1.1rem;
+  color:rgba(43,27,20,0.7);
+}
+/* POP-UP LOVE CARD */
+.love-wrapper{
+  display:flex;
+  justify-content:center;
+}
+
+.love-card{
+  width:100%;
+  max-width:750px;
+  background:rgba(255,255,255,0.75);
+  border-radius:28px;
+  position:relative;
+  box-shadow:0 30px 60px rgba(0,0,0,0.15);
+  padding:60px 35px 45px;
+  cursor:pointer;
+  transition:all 0.6s ease;
+  overflow:visible;
+
+}
+
+/* CLOSED STATE */
+.love-card.closed{
+  max-height:140px;
+  padding:50px 35px;
+}
+
+/* OPEN STATE */
+.love-card.open{
+  max-height:1200px;
+}
+
+/* TAP TEXT */
+.tap-text{
+  text-align:center;
+  font-family:'Playfair Display', serif;
+  font-size:1.2rem;
+  color:rgba(43,27,20,0.7);
+}
+
+/* CONTENT */
+.love-content{
+  opacity:0;
+  transform:translateY(20px);
+  transition:all 0.6s ease;
+}
+
+.love-card.open .love-content{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RIBBON WAVE */
+.ribbon{
+  position:absolute;
+  top:-14px;
+  left:30px;
+  background:#b88a6a;
+  color:white;
+  padding:8px 22px;
+  font-size:0.8rem;
+  letter-spacing:1px;
+  border-radius:0 0 10px 10px;
+  font-family:'Inter', sans-serif;
+  transform-origin: top left;
+  animation:ribbonWave 3s ease-in-out infinite;
+}
+
+@keyframes ribbonWave{
+  0%{transform:rotate(0deg);}
+  25%{transform:rotate(1.5deg);}
+  50%{transform:rotate(0deg);}
+  75%{transform:rotate(-1.5deg);}
+  100%{transform:rotate(0deg);}
+}
+.hero-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:26px;
+}
+
+/* ONLY 5th photo frame */
+.section .story:nth-child(5) .story-photo{
+  width:500px;   
+  height:360px;  
+}
+/* ONLY 5th story text width */
+.section .story:nth-child(5) .story-text{
+  max-width:400px;   
+}
+.music-hint{
+  margin-top:15px;
+  font-size:0.85rem;
+  opacity:0.6;
+  font-style:italic;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS SCRIPT -->
+<script>
+for(let i=0;i<30;i++){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="♥";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(10+Math.random()*10)+"s";
+  heart.style.fontSize=(14+Math.random()*16)+"px";
+  document.body.appendChild(heart);
+}
+</script>
+
+<!-- AUDIO (plays on first tap) -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+<script>
+const music = document.getElementById("bgMusic");
+music.volume = 0; // start silent
+
+document.body.addEventListener("click", () => {
+  music.play();
+
+  let vol = 0;
+  const fade = setInterval(() => {
+    if (vol < 0.45) {     // final volume
+      vol += 0.01;
+      music.volume = vol;
+    } else {
+      clearInterval(fade);
+    }
+  }, 120); // higher = slower fade
+}, { once: true });
+</script>
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="hero-photo">
+  <img src="hero.jpg" alt="Her photo">
+</div>
+<div class="music-hint">tap anywhere for music 🎶</div>
+
+
+
+  <h1>Meri Nanhii Your Birthday Is Coming<3</h1>
+
+  <p id="typeText"></p><span class="cursor"></span>
+
+  <div class="countdown">
+    <div class="time-box"><h2 id="days">00</h2></div>
+    <div class="time-box"><h2 id="hours">00</h2></div>
+    <div class="time-box"><h2 id="minutes">00</h2></div>
+    <div class="time-box"><h2 id="seconds">00</h2></div>
+  </div>
+
+</section>
+<section class="section">
+  <div class="love-wrapper">
+
+    <div class="love-card closed" id="loveCard" onclick="toggleCard()">
+      <div class="ribbon">For You</div>
+
+      <div class="tap-text">
+        Tap to open 💌
+      </div>
+
+      <div class="love-content">
+        <p class="love-text">
+          I honestly can’t put into words how excited I am to celebrate your birthday, Vanshika  Meri Sweet Cutie Patootie Nanhi. I’ve been counting the days, the hours, even the little moments, just thinking about your smile and how special this day is for you. It feels almost unreal that it’s been nearly two years of us already; two years of laughter, late talks, silly moments, comfort, understanding, and growing together. In all this time you’ve always been my favourite person, my safe place, and the one who makes even ordinary days feel lighter. Celebrating your birthday isn’t just about cake or candles for me; it’s about celebrating you, the joy you bring into my life, and everything we’ve built together. I can’t wait to make this birthday full of love, warmth, and memories that we’ll smile about for a long time. 🤍✨
+<br>
+"Nanhii" si ho tum, par mere liye meri poori Duniya Ho !
+<br><br>
+NO MATTER HOW MANY BIRTHDAYS PASS, I'LL ALWAYS CHOOSE YOU.
+         \
+        </p>
+
+        <div class="signature">
+          — from Nav
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="section">
+  <div class="story">
+    <div class="story-photo">
+  <img src="photo1.jpg" alt="Memory 1">
+</div>
+
+    <div class="story-text">This little smile is you Nanhiii. When I look at this photo, I see the same innocence that still lives in you today. You’ve grown, changed, and become even more beautiful, but that pure softness never left. With your birthday so close, it just reminds me how special you’ve always been to me 🤍🎂</div>
+  </div>
+
+  <div class="story">
+    <div class="story-photo">
+  <img src="photo2.jpg" alt="Memory 1">
+</div>
+
+    <div class="story-text">Every time you smile, Vanshika, my heart just melts a little. There’s something so warm and real in your smile that instantly makes everything feel lighter. It carries your innocence, your kindness, and the quiet happiness you bring into my life. No matter how my day is going, one look at your smile is enough to calm me, make me feel safe, and remind me why you mean so much to me. Your smile truly feels like my favourite place 🤍✨</div>
+  </div>
+
+  <div class="story">
+    <div class="story-photo">
+  <img src="photo3.jpg" alt="Memory 1">
+</div>
+
+    <div class="story-text">I know you'll not like this photo, but I’ll never understand why, because I absolutely love it. I clicked it from above and the way you’re looking into the camera with those big, sparkling eyes is just unfairly cute. It feels like you caught me staring, and now you’re silently asking “kya hua?” with that innocent little look. There’s something so pure and unfiltered about this moment it’s playful, soft, and completely you. Every time I see this photo, my heart melts and I fall for you all over again. You might not like it, Nanhi, but for me… this photo is one of my favourites 🤍✨</div>
+  </div>
+
+  <div class="story">
+    <div class="story-photo">
+  <img src="photo4.jpg" alt="Memory 1">
+</div>
+
+    <div class="story-text">This photo from your birthday this year is one of my absolute favourites. The way you’re standing there, so calm and beautiful, while chachi ji is putting the tika on you and that gentle smile on your face ufff, it just melts my heart. There’s something so pure and graceful about that moment, it feels full of warmth and love. Every time I look at this picture, I’m reminded of how naturally beautiful you are, not just in the way you look, but in the softness you carry within. I truly love this photo of you 🤍✨</div>
+  </div>
+
+  <div class="story">
+    <div class="story-photo">
+  <img src="photo5.jpg" alt="Memory 1">
+</div>
+
+    <div class="story-text">I’ve never seen my own dadi, so I never really knew what that love feels like. But when I see this picture of you with your dadi, something inside me feels full. The warmth, the calm, the love in that moment, it feels so pure that my heart naturally sees her as my dadi too. Seeing you beside her, smiling so softly, makes me feel connected to something I always missed. As your birthday comes closer, this photo reminds me that love finds its way in the most beautiful forms, and through you, I feel it too 🤍🎂
+<br>
+"THROUGH YOU I FOUND THE WARMTH I NEVER KNEW I WAS MISSING."</div>
+  </div>
+</section>
+
+<!-- TYPEWRITER + COUNTDOWN -->
+<script>
+const message = "A Quiet Countdown… Counting Moments until your Smile steals the Day ❤️";
+let i = 0;
+const speed = 55;
+
+function typeWriter(){
+  if(i < message.length){
+    document.getElementById("typeText").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  }
+}
+typeWriter();
+
+const targetDate = new Date("January 27, 2026 00:00:00").getTime();
+setInterval(()=>{
+  const now=new Date().getTime();
+  const diff=targetDate-now;
+  if(diff<=0) return;
+  days.innerText=Math.floor(diff/(1000*60*60*24));
+  hours.innerText=Math.floor((diff/(1000*60*60))%24);
+  minutes.innerText=Math.floor((diff/(1000*60))%60);
+  seconds.innerText=Math.floor((diff/1000)%60);
+},1000);
+</script>
+<div class="final-love">
+  with love 🤍 - from Nav
+</div>
+<script>
+function toggleCard(){
+  const card = document.getElementById("loveCard");
+  card.classList.toggle("open");
+  card.classList.toggle("closed");
+}
+</script>
+
+
+</body>
+</html>
